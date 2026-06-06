@@ -8,6 +8,8 @@ This is a local rebuild of YC's Paxel. Paxel ships transcript excerpts through Y
 
 A `profile.html` with: archetype, 5 dimension scores (steering, execution, engineering, product, planning), model usage, chronotype + peak hour, plan-mode rate, prompt-length, max parallel agents, politeness, steering/redirect rate, longest *continuous* session, busiest weekday, your go-to phrase, biggest crash-out, most cryptic prompt, and a narrative profile + growth edge.
 
+**v2 (default)** adds a Year-in-Review aesthetic — big-number bento tiles with interpretive context — and a **"How to level up"** section: ranked, grounded coaching that cites your real numbers, each with a before/after prompt rewrite and a copyable reusable-prompt template. Pass `--report v1` for the original layout.
+
 ## Run it
 
 ```bash
@@ -22,6 +24,7 @@ npm run profile -- --no-llm     # zero network: rule-based narrative, nothing le
 --engine <list>     claude | codex | claude,codex   (default: both)
 --narrative <e>     claude | codex | none            (default: claude)
 --no-llm            alias for --narrative none — ZERO network calls
+--report <v>        v2 | v1   report style           (default: v2)
 --project <name>    only sessions whose repo name includes <name>
 --limit <n>         cap files per engine (fast iteration)
 --out <path>        output HTML path (default: ./profile.html)

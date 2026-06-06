@@ -7,6 +7,19 @@ function pct(fraction: number): number {
   return Math.round(fraction * 100);
 }
 
+/** "a" / "an" by the first letter of the following word. */
+function article(word: string): string {
+  return /^[aeiou]/i.test(word.trim()) ? "an" : "a";
+}
+
+/** 24h hour index → "8am" / "11pm". */
+function hour12(h: number): string {
+  const norm = ((h % 24) + 24) % 24;
+  const period = norm < 12 ? "am" : "pm";
+  const display = norm % 12 === 0 ? 12 : norm % 12;
+  return `${display}${period}`;
+}
+
 /** The model the user leans on most, with its session share. */
 function topModel(metrics: Metrics): { label: string; share: number } | null {
   const top = metrics.models[0];
@@ -17,12 +30,14 @@ function topModel(metrics: Metrics): { label: string; share: number } | null {
 function buildSummary(metrics: Metrics): string {
   const parts: string[] = [metrics.archetype.blurb];
   const model = topModel(metrics);
+  const chrono = metrics.chronotype.label.toLowerCase();
+  const peak = hour12(metrics.chronotype.peakHour);
   if (model) {
     parts.push(
-      `You run ${pct(model.share)}% of your sessions on ${model.label}, mostly as a ${metrics.chronotype.label.toLowerCase()} (peak around ${metrics.chronotype.peakHour}:00).`,
+      `You run ${pct(model.share)}% of your sessions on ${model.label}, mostly as ${article(chrono)} ${chrono} (peak around ${peak}).`,
     );
   } else {
-    parts.push(`You work mostly as a ${metrics.chronotype.label.toLowerCase()}, peaking around ${metrics.chronotype.peakHour}:00.`);
+    parts.push(`You work mostly as ${article(chrono)} ${chrono}, peaking around ${peak}.`);
   }
   const planRate = pct(metrics.planMode.hadRate);
   const brevity = pct(metrics.promptLength.underShortShare);

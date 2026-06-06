@@ -67,9 +67,9 @@ describe("buildTemplateNarrative", () => {
   });
 
   it("weaves a real number from the metrics into the summary", () => {
-    // 0.58 model share → 58%, and peak hour 21 both come straight from metrics.
+    // 0.58 model share → 58%, and peak hour 21 → "9pm" both come from metrics.
     expect(narrative.summary).toContain("58%");
-    expect(narrative.summary).toContain("21");
+    expect(narrative.summary).toContain("9pm");
   });
 
   it("derives growth edge from the weakest dimensions", () => {
