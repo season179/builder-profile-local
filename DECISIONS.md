@@ -18,6 +18,22 @@
 **Why:** Shareable, looks like Paxel, zero external assets, opens offline. Keeps deps to `zod`.
 **Reversible?** Yes.
 
+## 2026-06-06 — v2 is additive; v1 renderer kept
+**Choice:** Build v2 as new modules (`src/insights/`, `src/report/v2/`) + a `--report v1|v2` flag (default v2). Do not delete or overwrite the v1 renderer. Commit + push to GitHub after each step as undo points.
+**Alternatives:** Replace v1 in place.
+**Why:** Jason asked explicitly not to overwrite, to start a v2, and to push constantly so we can undo. Keeping v1 is a free fallback.
+**Reversible?** Yes — `--report v1` and git history.
+
+## 2026-06-06 — Insights are deterministic, not LLM-generated
+**Choice:** The "how to improve" insights are rule-based, each citing a real metric, with before/after prompt rewrites drawn from templates + the user's own surfaced prompts. LLM stays on narrative prose only.
+**Why:** Honest reporting (Jason's #1 rule). Coaching that invents numbers is worse than useless. Deterministic = auditable + grounded.
+**Reversible?** Yes — could add optional LLM enrichment later.
+
+## 2026-06-06 — v2 visual direction: Year-in-Review × data-studio dark
+**Choice:** Near-black canvas, oversized display numerals as the hero of each stat, bento hierarchy, mono uppercase labels, one electric accent + one warm highlight, subtle motion (reduced-motion gated). Sourced from refero (Fey, Datalands, AngelList) + mobbin recap screens (Goodreads/Spotify/Gentler Streak/Hyundai Card).
+**Why:** A "builder profile" is a personal recap — it should feel like Spotify Wrapped for how you code, not a generic admin dashboard. Big-number KPI tiles match the data-viz skill's guidance.
+**Reversible?** Yes — tokens isolate the look.
+
 ## 2026-06-06 — No fabricated LOC
 **Choice:** Do not invent "lines shipped." Count file-editing tool calls, labeled "est. from tool edits." Real git LOC parked to v1.
 **Why:** Honest reporting. Transcripts don't contain reliable LOC.
