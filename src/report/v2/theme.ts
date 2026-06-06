@@ -75,8 +75,8 @@ body {
 .dim-list { display: grid; gap: 8px; margin-top: 16px; }
 .dim-row { display: grid; grid-template-columns: 92px 1fr 34px; align-items: center; gap: 10px; font-size: 13px; }
 .dim-row .lab { color: var(--ink-mid); }
-.dim-row .track { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-.dim-row .fill { height: 100%; background: linear-gradient(90deg, var(--accent), oklch(0.8 0.13 220)); border-radius: 99px; }
+.dim-row .track { display: block; height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.dim-row .fill { display: block; height: 100%; min-width: 3px; background: linear-gradient(90deg, var(--accent), oklch(0.8 0.13 220)); border-radius: 99px; }
 .dim-row .val { text-align: right; font-family: var(--mono); color: var(--ink); }
 
 /* quotes (signature prompts) */

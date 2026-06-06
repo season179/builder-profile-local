@@ -29,11 +29,15 @@ function tile(opts: {
 
 export function heroSection(m: Metrics, n: Narrative): string {
   const days = m.range.days;
+  // The template summary leads with the archetype blurb — drop the duplicate.
+  const summary = n.summary.startsWith(m.archetype.blurb)
+    ? n.summary.slice(m.archetype.blurb.length).trim()
+    : n.summary;
   return `<section class="hero reveal">`
     + `<p class="eyebrow">Your Builder Profile</p>`
     + `<h1>${esc(n.archetypeTitle || m.archetype.name)}</h1>`
     + `<p class="blurb">${esc(m.archetype.blurb)}</p>`
-    + `<p class="summary">${esc(n.summary)}</p>`
+    + `<p class="summary">${esc(summary)}</p>`
     + `<div class="hero-stats">`
     + heroStat("Sessions", formatCount(m.totals.sessions))
     + heroStat("Projects", formatCount(m.totals.projects))
