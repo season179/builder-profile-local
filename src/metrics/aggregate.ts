@@ -192,18 +192,7 @@ export class Aggregator {
     return {
       generatedAt,
       range: { start: this.minStart, end: this.maxEnd, days },
-      totals: {
-        sessions: this.sessions,
-        claudeSessions: this.claude,
-        codexSessions: this.codex,
-        projects: this.projects.size,
-        prompts: this.prompts,
-        toolCalls: this.toolCalls,
-        editCalls: this.editCalls,
-        thinkingBlocks: this.thinking,
-        outputTokens: this.outTokens,
-        filesFailed,
-      },
+      totals: this.buildTotals(filesFailed),
       models,
       chronotype: { ...pickChronotype(peakHour), peakHour, hours: [...this.hours] },
       weekday: { busiest: WEEKDAYS[busyIdx] ?? "—", counts: [...this.weekday] },
@@ -231,6 +220,21 @@ export class Aggregator {
       topProjects: this.topProjects(),
       dimensions,
       archetype,
+    };
+  }
+
+  private buildTotals(filesFailed: number): Metrics["totals"] {
+    return {
+      sessions: this.sessions,
+      claudeSessions: this.claude,
+      codexSessions: this.codex,
+      projects: this.projects.size,
+      prompts: this.prompts,
+      toolCalls: this.toolCalls,
+      editCalls: this.editCalls,
+      thinkingBlocks: this.thinking,
+      outputTokens: this.outTokens,
+      filesFailed,
     };
   }
 

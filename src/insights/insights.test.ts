@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { DIMENSIONS, type DimensionId } from "../constants.js";
 import type { Metrics } from "../metrics/types.js";
 import { buildInsightReport } from "./compute.js";
-import { pct, planModeRule } from "./rules.js";
+import { planModeRule } from "./rules.js";
+import { pct } from "./rules-util.js";
 
 const ALL_DIMS = (v: number): Record<DimensionId, number> =>
   Object.fromEntries(DIMENSIONS.map((d) => [d, v])) as Record<DimensionId, number>;
