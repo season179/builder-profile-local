@@ -4,6 +4,22 @@
   "private": true,
   "type": "module",
   "description": "Local-only builder profile from Claude Code & Codex transcripts. Computes everything on-device; nothing is ever sent to YC.",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "developer-analytics",
+    "ai-coding",
+    "privacy",
+    "local-first",
+    "cli"
+  ],
+  "author": "Jason Poindexter",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jpoindexter/builder-profile-local.git"
+  },
+  "homepage": "https://github.com/jpoindexter/builder-profile-local#readme",
   "bin": {
     "builder-profile": "src/cli.ts"
   },

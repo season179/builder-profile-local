@@ -1,7 +1,29 @@
+# dependencies
 node_modules/
+
+# build output
 dist/
-*.log
-# Generated profile output stays local — never commit your transcripts or profile
+*.tsbuildinfo
+
+# generated reports — never commit your profile (it embeds your own prompts)
 out/
 profile.html
+*.profile.html
+
+# local agent / editor config
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# secrets (this project needs none, but never commit them)
+.env
+.env.*
+!.env.example
+
+# logs & test artifacts
+*.log
+coverage/
+.vitest/
+
+# os
 .DS_Store
