@@ -1,5 +1,18 @@
 # builder-profile-local
 
+<p align="center">
+  <img src="./assets/social-preview.png" alt="Builder Profile — a local-only builder profile from your Claude Code &amp; Codex transcripts" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/jpoindexter/builder-profile-local/releases"><img src="https://img.shields.io/github/v/release/jpoindexter/builder-profile-local?color=4a8cff" alt="Release" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/jpoindexter/builder-profile-local?color=blue" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white" alt="Node >= 22" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/tests-passing-brightgreen" alt="Tests passing" />
+  <img src="https://img.shields.io/badge/data%20sent%20to%20YC-0%20bytes-success" alt="Zero data sent to YC" />
+</p>
+
 > Your "Paxel" builder profile — computed **entirely on your machine**. Reads your Claude Code & Codex transcripts, scores how you build with AI, tells you how to improve, and renders a self-contained HTML report. **Nothing is ever sent to Y Combinator.**
 
 YC's [Paxel](https://paxel.ycombinator.com) is a fun read on how you build with AI — but it ships transcript excerpts through YC's proxy and uploads a scores payload to YC. This is a local rebuild that doesn't: **there is no HTTP client in the code at all.** The only thing that can leave your machine is an optional narrative call to *your own* `claude` / `codex` subscription — and `--no-llm` removes even that.
