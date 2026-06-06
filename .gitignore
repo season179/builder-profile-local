@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+# Generated profile output stays local — never commit your transcripts or profile
+out/
+profile.html
+.DS_Store

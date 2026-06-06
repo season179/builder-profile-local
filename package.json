@@ -1,0 +1,27 @@
+{
+  "name": "builder-profile-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only builder profile from Claude Code & Codex transcripts. Computes everything on-device; nothing is ever sent to YC.",
+  "bin": {
+    "builder-profile": "src/cli.ts"
+  },
+  "scripts": {
+    "profile": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
