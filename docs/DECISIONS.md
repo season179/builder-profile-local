@@ -9,7 +9,7 @@
 ## 2026-06-06 — Streaming fold over in-memory session array
 **Choice:** Parse one transcript file → emit a small `SessionSummary` → fold into running aggregates → discard events. Never hold all sessions/events resident.
 **Alternatives:** Build `SessionSummary[]` then map/reduce.
-**Why:** ~4,100 files. Folding removes a multi-GB-resident failure class; every metric survives the fold (buckets, capped freq maps, running-best candidates, interval list).
+**Why:** thousands of transcript files. Folding removes a multi-GB-resident failure class; every metric survives the fold (buckets, capped freq maps, running-best candidates, interval list).
 **Reversible?** Yes, but no reason to.
 
 ## 2026-06-06 — Self-contained HTML, hand-rolled (no chart lib)

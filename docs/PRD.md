@@ -12,7 +12,7 @@ One person (Jason). Runs it on his own machine against his own sessions.
 
 ## v0 done criteria — ALL MET (2026-06-06)
 
-- [x] One command parses `~/.claude/projects/**/*.jsonl` and `~/.codex/sessions/**/*.jsonl`. (4,112 sessions, 0 skipped)
+- [x] One command parses `~/.claude/projects/**/*.jsonl` and `~/.codex/sessions/**/*.jsonl`. (thousands of sessions, 0 skipped)
 - [x] Computes deterministic metrics: model usage, chronotype/peak hour, plan-mode rate, prompt-length distribution, max parallel agents, politeness count, steering/redirect rate, longest *continuous* session, busiest weekday, go-to phrase, crash-out, cryptic prompt.
 - [x] Scores 5 dimensions by a transparent formula, normalized relative to the user; archetype keyed on the strongest dimension.
 - [x] Renders a self-contained `profile.html` (inline CSS/SVG, opens in a browser, XSS-safe).
