@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 import { parseArgs, type Options } from "./config.js";
 import { buildInsightReport } from "./insights/compute.js";
 import { Aggregator } from "./metrics/aggregate.js";
@@ -9,7 +10,7 @@ import { parseCodexFile } from "./parse/codex.js";
 import type { SessionSummary } from "./parse/types.js";
 import { findJsonl } from "./parse/walk.js";
 import { generateNarrative } from "./narrative/llm.js";
-import { renderHtml } from "./report/html.js";
+import { renderHtml } from "./report/v1/html.js";
 import { renderHtmlV2 } from "./report/v2/html.js";
 
 type ParseFn = (file: string) => SessionSummary | null;
@@ -53,6 +54,7 @@ async function main(): Promise<void> {
   const html = opts.report === "v2"
     ? renderHtmlV2(metrics, narrative, insights)
     : renderHtml(metrics, narrative);
+  fs.mkdirSync(path.dirname(opts.out), { recursive: true });
   fs.writeFileSync(opts.out, html, "utf8");
 
   summary(metrics, narrative.source, opts.out);
@@ -91,8 +93,12 @@ function summary(m: Metrics, narrativeSource: string, outPath: string): void {
   out(`\n  ✓ Wrote ${outPath}\n`);
 }
 
+/** Open the report in the default browser, cross-platform. Non-fatal on failure. */
 function openInBrowser(file: string): void {
-  execFile("open", [file], (err) => {
+  const platform = process.platform;
+  const cmd = platform === "darwin" ? "open" : platform === "win32" ? "start" : "xdg-open";
+  const args = platform === "win32" ? ["", file] : [file];
+  execFile(cmd, args, { shell: platform === "win32" }, (err) => {
     if (err) out(`  (could not auto-open; open ${file} manually)`);
   });
 }

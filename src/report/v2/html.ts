@@ -1,7 +1,7 @@
 import type { InsightReport } from "../../insights/types.js";
 import type { Metrics } from "../../metrics/types.js";
 import type { Narrative } from "../../narrative/types.js";
-import { escapeHtml as esc } from "../escape.js";
+import { escapeHtml as esc } from "../shared/escape.js";
 import { improveSection } from "./improve.js";
 import { MOTION_JS } from "./motion.js";
 import {

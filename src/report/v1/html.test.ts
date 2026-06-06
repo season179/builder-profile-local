@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DIMENSION_LABELS } from "../constants.js";
-import type { Metrics } from "../metrics/types.js";
-import type { Narrative } from "../narrative/types.js";
-import { escapeHtml } from "./escape.js";
+import { DIMENSION_LABELS } from "../../constants.js";
+import type { Metrics } from "../../metrics/types.js";
+import type { Narrative } from "../../narrative/types.js";
+import { escapeHtml } from "../shared/escape.js";
 import { renderHtml } from "./html.js";
 
 const XSS_PROJECT = '<img src=x onerror=alert(1)>';

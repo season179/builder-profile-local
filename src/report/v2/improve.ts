@@ -1,5 +1,5 @@
 import type { Insight, InsightReport } from "../../insights/types.js";
-import { escapeHtml as esc } from "../escape.js";
+import { escapeHtml as esc } from "../shared/escape.js";
 
 /** The "how to improve" section: ranked insight cards with examples + prompts. */
 export function improveSection(report: InsightReport): string {

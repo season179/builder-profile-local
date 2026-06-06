@@ -1,9 +1,9 @@
 import { DIMENSIONS, DIMENSION_LABELS } from "../../constants.js";
 import type { Metrics } from "../../metrics/types.js";
 import type { Narrative } from "../../narrative/types.js";
-import { hourHistogram, modelBars, radarChart, weekdayChart } from "../charts.js";
-import { escapeHtml as esc } from "../escape.js";
-import { formatCount, formatDate, formatDuration, formatHour, formatShare } from "../format.js";
+import { hourHistogram, modelBars, radarChart, weekdayChart } from "../shared/charts.js";
+import { escapeHtml as esc } from "../shared/escape.js";
+import { formatCount, formatDate, formatDuration, formatHour, formatShare } from "../shared/format.js";
 
 /** A big-number stat tile. `count` enables the count-up animation. */
 function tile(opts: {

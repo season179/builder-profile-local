@@ -10,8 +10,8 @@ export const OptionsSchema = z.object({
   project: z.string().optional(),
   /** Cap files parsed per engine (for fast iteration). 0 = no cap. */
   limit: z.number().int().nonnegative().default(0),
-  /** Output HTML path. */
-  out: z.string().default(path.resolve("profile.html")),
+  /** Output HTML path. Defaults to ./out/profile.html (a clean, gitignored dir). */
+  out: z.string().default(path.resolve("out", "profile.html")),
   /** Narrative engine. "none" = rule-based templates, zero network. */
   narrative: z.enum(["claude", "codex", "none"]).default("claude"),
   /** Report renderer. v2 = themed Year-in-Review + insights; v1 = original. */
@@ -98,7 +98,7 @@ function printHelp(): void {
       `  --narrative <e>     claude | codex | none            (default: claude)\n` +
       `  --no-llm            alias for --narrative none (ZERO network calls)\n` +
       `  --report <v>        v2 | v1   report style           (default: v2)\n` +
-      `  --out <path>        output HTML path (default: ./profile.html)\n` +
+      `  --out <path>        output HTML path (default: ./out/profile.html)\n` +
       `  --no-open           do not open the HTML when done\n` +
       `  --claude-dir <dir>  override ~/.claude/projects\n` +
       `  --codex-dir <dir>   override ~/.codex/sessions\n`,

@@ -1,12 +1,12 @@
 /** Render computed Metrics + Narrative into one self-contained HTML document.
  *  PURE: no fs, no network, no Date.now — `generatedAt` comes from metrics. */
 
-import { DIMENSION_LABELS, SHORT_WORDS } from "../constants.js";
-import type { Metrics } from "../metrics/types.js";
-import type { Narrative } from "../narrative/types.js";
-import { hourHistogram, modelBars, radarChart, weekdayChart } from "./charts.js";
-import { escapeHtml } from "./escape.js";
-import { formatCount, formatDate, formatDuration, formatHour, formatShare } from "./format.js";
+import { DIMENSION_LABELS, SHORT_WORDS } from "../../constants.js";
+import type { Metrics } from "../../metrics/types.js";
+import type { Narrative } from "../../narrative/types.js";
+import { hourHistogram, modelBars, radarChart, weekdayChart } from "../shared/charts.js";
+import { escapeHtml } from "../shared/escape.js";
+import { formatCount, formatDate, formatDuration, formatHour, formatShare } from "../shared/format.js";
 import { REPORT_CSS } from "./styles.js";
 
 const EMPTY = "—";

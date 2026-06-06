@@ -1,9 +1,9 @@
 /** Pure inline-SVG chart generators. No <script>, no external fonts/assets.
  *  Colors come from `currentColor` and CSS classes so the stylesheet themes them. */
 
-import { DIMENSIONS, DIMENSION_LABELS, WEEKDAYS } from "../constants.js";
-import type { DimensionId } from "../constants.js";
-import type { ModelShare } from "../metrics/types.js";
+import { DIMENSIONS, DIMENSION_LABELS, WEEKDAYS } from "../../constants.js";
+import type { DimensionId } from "../../constants.js";
+import type { ModelShare } from "../../metrics/types.js";
 import { escapeHtml } from "./escape.js";
 import { formatHour, formatShare } from "./format.js";
 
