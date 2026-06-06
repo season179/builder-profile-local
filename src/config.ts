@@ -14,6 +14,8 @@ export const OptionsSchema = z.object({
   out: z.string().default(path.resolve("profile.html")),
   /** Narrative engine. "none" = rule-based templates, zero network. */
   narrative: z.enum(["claude", "codex", "none"]).default("claude"),
+  /** Report renderer. v2 = themed Year-in-Review + insights; v1 = original. */
+  report: z.enum(["v1", "v2"]).default("v2"),
   /** Open the HTML when done (macOS `open`). */
   open: z.boolean().default(true),
   claudeDir: z.string(),
@@ -50,6 +52,9 @@ export function parseArgs(argv: readonly string[]): Options {
         break;
       case "--narrative":
         raw.narrative = next();
+        break;
+      case "--report":
+        raw.report = next();
         break;
       case "--project":
         raw.project = next();
@@ -92,6 +97,7 @@ function printHelp(): void {
       `  --limit <n>         cap files per engine (fast iteration)\n` +
       `  --narrative <e>     claude | codex | none            (default: claude)\n` +
       `  --no-llm            alias for --narrative none (ZERO network calls)\n` +
+      `  --report <v>        v2 | v1   report style           (default: v2)\n` +
       `  --out <path>        output HTML path (default: ./profile.html)\n` +
       `  --no-open           do not open the HTML when done\n` +
       `  --claude-dir <dir>  override ~/.claude/projects\n` +

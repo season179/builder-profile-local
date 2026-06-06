@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import { parseArgs, type Options } from "./config.js";
+import { buildInsightReport } from "./insights/compute.js";
 import { Aggregator } from "./metrics/aggregate.js";
 import type { Metrics } from "./metrics/types.js";
 import { parseClaudeFile } from "./parse/claude.js";
@@ -9,6 +10,7 @@ import type { SessionSummary } from "./parse/types.js";
 import { findJsonl } from "./parse/walk.js";
 import { generateNarrative } from "./narrative/llm.js";
 import { renderHtml } from "./report/html.js";
+import { renderHtmlV2 } from "./report/v2/html.js";
 
 type ParseFn = (file: string) => SessionSummary | null;
 
@@ -46,8 +48,11 @@ async function main(): Promise<void> {
 
   out(`\n  Generating narrative via: ${opts.narrative}${opts.narrative === "none" ? " (no network)" : " (your own sub — never YC)"}`);
   const narrative = await generateNarrative(metrics, opts.narrative);
+  const insights = buildInsightReport(metrics);
 
-  const html = renderHtml(metrics, narrative);
+  const html = opts.report === "v2"
+    ? renderHtmlV2(metrics, narrative, insights)
+    : renderHtml(metrics, narrative);
   fs.writeFileSync(opts.out, html, "utf8");
 
   summary(metrics, narrative.source, opts.out);
